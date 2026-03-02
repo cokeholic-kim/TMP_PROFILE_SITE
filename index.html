@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kim Donghyeon - Software Engineer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* Typing animation */
+        .typing-text {
+            border-right: 3px solid currentColor;
+            animation: blink 0.75s step-end infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        @keyframes blink {
+            from, to {
+                border-right-color: transparent;
+            }
+            50% {
+                border-right-color: currentColor;
+            }
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation active state */
+        nav a.active {
+            color: #22d3ee;
+            border-bottom: 2px solid #22d3ee;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-900 bg-opacity-95 backdrop-blur-sm border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-cyan-400">KD</a>
+            <div class="hidden md:flex space-x-12">
+                <a href="#about" class="nav-link text-slate-300 hover:text-cyan-400 transition">About</a>
+                <a href="#tech" class="nav-link text-slate-300 hover:text-cyan-400 transition">Tech</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-cyan-400 transition">Projects</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-cyan-400 transition">Contact</a>
+            </div>
+            <button id="mobileMenuButton" class="md:hidden text-slate-200 hover:text-cyan-400 transition" aria-label="메뉴 열기">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden px-6 pb-4">
+            <div class="flex flex-col gap-3">
+                <a href="#about" class="nav-link text-slate-300 hover:text-cyan-400 transition">About</a>
+                <a href="#tech" class="nav-link text-slate-300 hover:text-cyan-400 transition">Tech</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-cyan-400 transition">Projects</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-cyan-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center px-4 py-20">
+        <div class="max-w-4xl text-center text-white fade-in">
+            <h1 class="text-7xl md:text-9xl font-bold mb-4 leading-tight">
+                Kim Donghyeon
+            </h1>
+            <p class="text-3xl md:text-4xl text-cyan-400 mb-8 h-16 flex items-center justify-center">
+                <span class="typing-text">Software Engineer · Backend / Fullstack</span>
+            </p>
+            <p class="text-lg text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                웹 애플리케이션과 백엔드 시스템 개발에 열정을 가진 엔지니어입니다.
+                깔끔한 코드와 효율적인 솔루션을 추구합니다.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center mb-16">
+                <a href="https://github.com/cokeholic-kim" target="_blank" rel="noopener noreferrer" class="px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-semibold rounded-xl transition transform hover:scale-105">
+                    GitHub 프로필
+                </a>
+                <a href="mailto:kimadonghyon99@gmail.com" class="px-8 py-3 border-2 border-cyan-400 text-cyan-300 hover:bg-cyan-400 hover:text-slate-900 font-semibold rounded-xl transition">
+                    이메일 연락
+                </a>
+            </div>
+            <div class="animate-bounce">
+                <svg class="w-6 h-6 mx-auto text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-start gap-4 mb-12">
+                <div class="w-1 h-12 bg-cyan-500 rounded-full flex-shrink-0"></div>
+                <h2 class="text-5xl md:text-5xl font-bold text-white fade-in">About</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 fade-in">
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">안녕하세요</h3>
+                    <p class="text-lg text-slate-300 leading-relaxed mb-4">
+                        저는 김동현이며, 웹 애플리케이션과 백엔드 시스템 개발을 전문으로 하는 소프트웨어 엔지니어입니다.
+                    </p>
+                    <p class="text-lg text-slate-300 leading-relaxed mb-4">
+                        다양한 기술 스택을 활용하여 사용자 중심의 솔루션을 만드는 것을 즐기며,
+                        코드 품질과 개발 효율성을 동시에 추구합니다.
+                    </p>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        새로운 기술을 배우고 도전하는 것을 좋아하며, 지속적인 성장을 목표로 합니다.
+                    </p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-700 fade-in">
+                    <h3 class="text-xl font-semibold text-white mb-6">관심사</h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                            웹 애플리케이션 개발
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                            백엔드 시스템 설계
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                            DevOps 및 인프라
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                            오픈소스 기여
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-20 bg-slate-950 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-start gap-4 mb-12">
+                <div class="w-1 h-12 bg-cyan-500 rounded-full flex-shrink-0"></div>
+                <h2 class="text-5xl md:text-5xl font-bold text-white fade-in">Tech Stack</h2>
+            </div>
+
+            <!-- Frontend -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-2xl font-semibold text-white mb-6">Frontend</h3>
+                <div class="flex flex-wrap gap-4">
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-blue-400 text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition cursor-default">HTML</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-orange-400 text-orange-600 font-semibold rounded-lg hover:bg-orange-50 transition cursor-default">CSS</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-yellow-400 text-yellow-600 font-semibold rounded-lg hover:bg-yellow-50 transition cursor-default">JavaScript</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-blue-500 text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition cursor-default">TypeScript</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-cyan-400 text-cyan-600 font-semibold rounded-lg hover:bg-cyan-50 transition cursor-default">React</span>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-2xl font-semibold text-white mb-6">Backend</h3>
+                <div class="flex flex-wrap gap-4">
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-blue-600 text-blue-700 font-semibold rounded-lg hover:bg-blue-50 transition cursor-default">PHP</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-red-500 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition cursor-default">Java</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-green-600 text-green-700 font-semibold rounded-lg hover:bg-green-50 transition cursor-default">Spring Boot</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-green-500 text-green-600 font-semibold rounded-lg hover:bg-green-50 transition cursor-default">Node.js</span>
+                </div>
+            </div>
+
+            <!-- DB & DevOps -->
+            <div class="fade-in">
+                <h3 class="text-2xl font-semibold text-white mb-6">Database & DevOps</h3>
+                <div class="flex flex-wrap gap-4">
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-blue-700 text-blue-800 font-semibold rounded-lg hover:bg-blue-50 transition cursor-default">MySQL</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-red-600 text-red-700 font-semibold rounded-lg hover:bg-red-50 transition cursor-default">Git</span>
+                    <span class="px-4 py-2 bg-slate-800 border-2 border-cyan-600 text-cyan-700 font-semibold rounded-lg hover:bg-cyan-50 transition cursor-default">Docker</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-900 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-start gap-4 mb-12">
+                <div class="w-1 h-12 bg-cyan-500 rounded-full flex-shrink-0"></div>
+                <h2 class="text-5xl md:text-5xl font-bold text-white fade-in">Projects</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">SSH 신청 플로우 개선</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        닷홈 무료 호스팅 서비스의 SSH 신청 UI/기능 개선을 통한 사용자 경험 향상.
+                        버튼 배치 최적화 및 인터페이스 재설계로 신청 프로세스 단순화.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">HTML</span>
+                        <span class="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm font-semibold rounded-lg">CSS</span>
+                        <span class="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm font-semibold rounded-lg">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">이미지호스팅 Cron 안정화</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Cron 작업 점검 및 이미지 호스팅 서비스의 운영 안정성 향상.
+                        자동화된 체크 시스템 구축으로 서비스 신뢰도 개선.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">PHP</span>
+                        <span class="px-3 py-1 bg-red-900/50 text-red-300 text-sm font-semibold rounded-lg">MySQL</span>
+                        <span class="px-3 py-1 bg-green-900/50 text-green-300 text-sm font-semibold rounded-lg">Linux</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">Cocktail Library</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Java 백엔드와 TypeScript 프론트엔드로 구성된 칵테일 정보 관리 애플리케이션.
+                        RESTful API 설계 및 반응형 UI 구현.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-900/50 text-red-300 text-sm font-semibold rounded-lg">Java</span>
+                        <span class="px-3 py-1 bg-green-900/50 text-green-300 text-sm font-semibold rounded-lg">Spring Boot</span>
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">Vibecoding</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        개발자 커뮤니티 플랫폼으로 코드 공유 및 협업을 위한 인터랙티브 환경 제공.
+                        리얼타임 코드 편집 및 실행 기능 구현.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-900/50 text-green-300 text-sm font-semibold rounded-lg">Node.js</span>
+                        <span class="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm font-semibold rounded-lg">React</span>
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">FTP Connector</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        FTP 프로토콜을 활용한 파일 전송 및 서버 관리 도구.
+                        효율적인 배치 작업 처리 및 에러 핸들링 구현.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">Python</span>
+                        <span class="px-3 py-1 bg-red-900/50 text-red-300 text-sm font-semibold rounded-lg">FTP</span>
+                        <span class="px-3 py-1 bg-green-900/50 text-green-300 text-sm font-semibold rounded-lg">Automation</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 (Bonus) -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-8 shadow-lg shadow-black/30 border border-slate-600 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20 hover:scale-105 transition-all duration-300 fade-in">
+                    <h3 class="text-2xl font-semibold text-white mb-3">포트폴리오 웹사이트</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        개인 프로필 및 포트폴리오를 소개하는 모던 웹사이트.
+                        단일 HTML 파일로 구현된 반응형 설계 및 부드러운 애니메이션.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-900/50 text-blue-300 text-sm font-semibold rounded-lg">HTML</span>
+                        <span class="px-3 py-1 bg-orange-900/50 text-orange-300 text-sm font-semibold rounded-lg">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-yellow-900/50 text-yellow-300 text-sm font-semibold rounded-lg">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="flex items-start justify-center gap-4 mb-12">
+                <div class="w-1 h-12 bg-cyan-400 rounded-full flex-shrink-0"></div>
+                <h2 class="text-5xl md:text-5xl font-bold text-white">Contact</h2>
+            </div>
+
+            <p class="text-xl text-slate-300 mb-12">
+                언제든지 연락 주세요. 새로운 기회와 협업을 기다리고 있습니다.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-3xl mx-auto">
+                <!-- GitHub -->
+                <a href="https://github.com/cokeholic-kim" target="_blank" rel="noopener noreferrer" class="bg-white bg-opacity-10 backdrop-blur hover:bg-opacity-20 transition p-10 rounded-2xl group border border-white/10 hover:border-cyan-400/30">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-12 h-12 text-white mb-4 group-hover:scale-110 transition" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">GitHub</h3>
+                        <p class="text-slate-300 break-all">github.com/cokeholic-kim</p>
+                    </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:kimadonghyon99@gmail.com" class="bg-white bg-opacity-10 backdrop-blur hover:bg-opacity-20 transition p-10 rounded-2xl group border border-white/10 hover:border-cyan-400/30">
+                    <div class="flex flex-col items-center">
+                        <svg class="w-12 h-12 text-white mb-4 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Email</h3>
+                        <p class="text-slate-300 break-all">kimadonghyon99@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 text-center py-16 px-4">
+        <p>&copy; <span id="currentYear">2026</span> Kim Donghyeon. All rights reserved.</p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="scroll-top fixed bottom-8 right-8 bg-cyan-500 hover:bg-cyan-600 text-slate-900 p-3 rounded-full shadow-lg transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7-7m0 0l-7 7m7-7v12"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Typing Animation
+        function typeWriter() {
+            const text = "Software Engineer · Backend / Fullstack";
+            const typingElement = document.querySelector('.typing-text');
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    typingElement.textContent = text.substring(0, index + 1);
+                    index++;
+                    setTimeout(type, 50);
+                }
+            }
+
+            // Reset and start
+            typingElement.textContent = '';
+            type();
+        }
+
+        // Fade-in Animation with Intersection Observer
+        function initFadeInAnimation() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Navigation active state
+        function updateNavigation() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 200) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').slice(1) === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Mobile Menu
+        function initMobileMenu() {
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Footer year
+        function initFooterYear() {
+            const yearElement = document.getElementById('currentYear');
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        // Scroll to Top Button
+        function initScrollTopButton() {
+            const scrollTopBtn = document.getElementById('scrollTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    scrollTopBtn.classList.remove('show');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Initialize all animations and features
+        document.addEventListener('DOMContentLoaded', () => {
+            typeWriter();
+            initFadeInAnimation();
+            updateNavigation();
+            initMobileMenu();
+            initFooterYear();
+            initScrollTopButton();
+        });
+    </script>
+
+</body>
+</html>
